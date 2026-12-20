@@ -1966,3 +1966,32 @@ textarea.form-input::-webkit-resizer { display: none; }
   .chat-panel { height: min(480px, calc(100vh - 11rem)); }
 }
 @media (max-width: 480px) { .chat-panel { height: calc(100vh - 11rem); } }
+
+/* ========== 3D hover cards ========== */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(.2,.8,.2,1), box-shadow 0.45s ease;
+  will-change: transform;
+}
+.tilt-card.is-tilting {
+  transition: transform 0.08s linear, box-shadow 0.3s ease;
+  box-shadow: 0 25px 45px hsla(0, 0%, 0%, 0.45), 0 0 0 1px hsla(45, 100%, 72%, 0.25);
+}
+.tilt-glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), hsla(45, 100%, 85%, 0.18), transparent 55%);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.tilt-card.is-tilting .tilt-glare { opacity: 1; }
+/* lift inner content for a parallax feel */
+.service-item.tilt-card .service-icon-box,
+.service-item.tilt-card .service-content-box { transform: translateZ(28px); }
+.project-item > a.tilt-card {
+  display: block; padding: 10px 10px 14px; border-radius: 18px;
+  background: var(--border-gradient-onyx);
+}
+.project-item > a.tilt-card .project-img { transform: translateZ(30px); }
+.project-item > a.tilt-card .project-title,
+.project-item > a.tilt-card .project-category,
+.project-item > a.tilt-card .project-desc { transform: translateZ(18px); }
